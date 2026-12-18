@@ -29,6 +29,16 @@ jobs:
       GH_REPO: ${{ github.repository }}
       ISSUE_NUMBER: ${{ inputs.issue_number || github.event.issue.number }}
     steps:
+      # Labels are created here, not in the implement job, so they exist even when no issue is eligible yet.
+      - name: Ensure workflow labels exist
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh label create agent-ready --color 0E8A16 --description "Queued for Copilot implementation or PR follow-up" --force
+          gh label create agent-working --color 1D76DB --description "Currently being implemented by Copilot" --force
+          gh label create needs-refinement --color FBCA04 --description "Needs clarification before Copilot can implement it" --force
+          gh label create agent-done --color 0E8A16 --description "Copilot processed the latest owner feedback" --force
+
       - name: Check Copilot authentication
         env:
           COPILOT_TOKEN: ${{ secrets.COPILOT_TOKEN }}
