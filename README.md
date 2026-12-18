@@ -50,6 +50,11 @@ Copilot is instructed not to modify `.github/`, add dependencies, use GitHub
 credentials, or commit changes itself. The publish step also rejects changes
 under `.github/`.
 
+The pull request body includes a **Review map** (reading order, a Mermaid diagram
+of the change, and up to three risk spots with questions for the reviewer). New
+pull requests are labeled `agent-done`, so owner comments on them get a read-only
+explanation.
+
 ## Pull request review follow-ups
 
 **Workflow:** `.github/workflows/copilot-pr-followups.yml`
@@ -58,13 +63,17 @@ under `.github/`.
 ### How it starts
 
 - Automatically when a pull request receives the `agent-ready` label.
+- Automatically when the repository owner comments on a pull request that is
+  labeled `agent-ready` or `agent-done` (inline review comment or PR comment).
+  Comment-triggered runs are read-only: Copilot answers questions and never
+  changes code.
 - Manually through **Actions → Address PR review feedback → Run workflow**.
   An optional pull request number can target one specific PR.
 
-The PR must be open, labeled `agent-ready`, and have a branch in the same
-repository. It is processed only when the repository owner has submitted new
-review feedback since the workflow's last marker. PRs already labeled
-`agent-working` are skipped.
+The PR must be open, labeled `agent-ready` (or `agent-done` for comment triggers),
+and have a branch in the same repository. It is processed only when the repository
+owner has submitted new review feedback since the workflow's last marker. PRs
+already labeled `agent-working` are skipped.
 
 ### What it does
 
@@ -91,5 +100,5 @@ initiative, or change code when the owner has not requested changes.
 | `agent-ready` | Queued for the corresponding workflow |
 | `agent-working` | Currently being processed |
 | `needs-refinement` | Issue needs clarification before implementation |
-| `agent-done` | Latest PR owner feedback was processed |
+| `agent-done` | Copilot processed the latest owner feedback; owner comments get read-only replies |
 | `follow-up` | Issue created explicitly from a PR review |
