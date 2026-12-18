@@ -8,6 +8,9 @@ body:
       value: |
         Keep it small: one story = one PR. Link files instead of pasting code.
 
+        Choose "Large" only for an epic: the agent then plans it and creates child
+        stories (not queued automatically) instead of implementing anything.
+
   - type: textarea
     id: story
     attributes:

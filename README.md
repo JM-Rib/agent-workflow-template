@@ -55,6 +55,20 @@ of the change, and up to three risk spots with questions for the reviewer). New
 pull requests are labeled `agent-done`, so owner comments on them get a read-only
 explanation.
 
+## Epics (Large issues)
+
+When an issue's **Expected size** is `Large`, the workflow runs in plan mode
+instead of implementation. Copilot makes no tracked-file changes and:
+
+1. Posts a plan (overview, ordered stories, decisions, open questions) as a comment
+   on the epic, with a checklist of the created stories.
+2. Creates up to 10 child issues labeled `user-story` (not `agent-ready`), each
+   referencing the epic.
+3. Labels the epic `planned` and leaves it open.
+
+Add `agent-ready` to a child story to have it implemented. If publishing fails after
+some stories were created, the epic is not re-queued to avoid duplicates.
+
 ## Pull request review follow-ups
 
 **Workflow:** `.github/workflows/copilot-pr-followups.yml`
@@ -102,3 +116,5 @@ initiative, or change code when the owner has not requested changes.
 | `needs-refinement` | Issue needs clarification before implementation |
 | `agent-done` | Copilot processed the latest owner feedback; owner comments get read-only replies |
 | `follow-up` | Issue created explicitly from a PR review |
+| `user-story` | Story created by plan mode; not queued until labeled `agent-ready` |
+| `planned` | Epic whose stories were created by plan mode |
